@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <a href="{% url 'create' %}">add task</a>
+
+  <div class="incompleted">
+        <h2>completed task</h2>
+{% if completed %}
+{% for complete in completed %}
+<p>{{forloop.counter}}-{{complete}}</p>
+<a href="{% url 'mark_as_incompleted' complete.pk%}">mark as incompleted</a>
+<a href="{% url 'edit' complete.pk %}">edit</a>
+<a href="{% url 'delete' complete.pk %}">delete</a>
+
+
+{% endfor %}
+{% endif %}
+
+    </div>
+    <div class="completed">
+    <h2>incompleted tasks</h2>
+{% if incompleted %}
+{% for incomplete in incompleted %}
+<p>{{forloop.counter}}-{{incomplete}}</p>
+<a href="{% url 'mark_as_completed' incomplete.pk %}">marks as completed</a>
+<a href="{% url 'edit' incomplete.pk %}">edit</a>
+<a href="{% url 'delete' incomplete.pk %}">delete</a>
+
+{% endfor %}
+{% endif %}
+</div>
+    
+
+
+
+
+</body>
+</html>
